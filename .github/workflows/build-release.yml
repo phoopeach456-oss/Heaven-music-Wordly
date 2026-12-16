@@ -26,16 +26,20 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'npm'
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
 
       - name: Install Dependencies
-        run: npm ci || npm install
+        run: bun install || npm install --legacy-peer-deps
 
       - name: Typecheck
         run: npm run lint
 
       - name: Build Web Application
-        run: npm run build
+        run: bun run build || npm run build
 
       - name: Upload Web Build Artifact
         uses: actions/upload-artifact@v4
@@ -56,10 +60,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'npm'
 
       - name: Install Dependencies
-        run: npm ci || npm install
+        run: npm install --legacy-peer-deps
 
       - name: Download Web Build Artifact
         uses: actions/download-artifact@v4
@@ -102,10 +105,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'npm'
 
       - name: Install Dependencies
-        run: npm ci || npm install
+        run: npm install --legacy-peer-deps
 
       - name: Download Web Build Artifact
         uses: actions/download-artifact@v4
