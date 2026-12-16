@@ -24,6 +24,9 @@ import {
   Volume2,
   Waves,
   Zap,
+  Monitor,
+  Smartphone,
+  ExternalLink,
 } from 'lucide-react';
 import { useI18n } from '../../i18n/useTranslation';
 import type {
@@ -1058,6 +1061,95 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </button>
             </div>
           </div>
+
+          {/* Direct Downloads for Windows and Android from GitHub Releases */}
+          {(() => {
+            const raw = repoInput.trim() || githubRepoUrl.trim() || 'https://github.com/defg02069/heaven-music';
+            const cleanRepoUrl = raw.startsWith('http')
+              ? raw.replace(/\/$/, '')
+              : `https://github.com/${raw.replace(/\/$/, '')}`;
+            const winExeUrl = `${cleanRepoUrl}/releases/latest/download/Heaven-Music-Setup.exe`;
+            const androidApkUrl = `${cleanRepoUrl}/releases/latest/download/HeavenMusic.apk`;
+            const releasesUrl = `${cleanRepoUrl}/releases`;
+
+            return (
+              <div className="rounded-2xl bg-gradient-to-br from-zinc-100/90 to-zinc-50 dark:from-[#13131c] dark:to-[#0f0f15] border border-zinc-200/90 dark:border-white/[0.09] p-4 space-y-3 shadow-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Download size={16} className="text-rose-500" />
+                    <p className="text-xs font-semibold text-zinc-900 dark:text-white">
+                      {lang === 'en'
+                        ? 'Download Native Apps (Windows & Android)'
+                        : 'ดาวน์โหลดแอปสำหรับ Windows และ Android ผ่าน GitHub'}
+                    </p>
+                  </div>
+                  <a
+                    href={releasesUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] font-medium text-rose-500 hover:underline"
+                  >
+                    <span>{lang === 'en' ? 'All Releases' : 'ดูไฟล์ทั้งหมด'}</span>
+                    <ExternalLink size={11} />
+                  </a>
+                </div>
+
+                <p className="text-[11.5px] text-zinc-500 dark:text-white/60 leading-relaxed">
+                  {lang === 'en'
+                    ? 'Download standalone native packages built automatically via GitHub Releases. Windows includes borderless custom titlebars; Android includes background audio and notification controls.'
+                    : 'ดาวน์โหลดแพ็กเกจติดตั้งที่บิลด์ผ่าน GitHub Releases โดยตรง: Windows รองรับไตเติลบาร์และหน้าต่างไร้ขอบ ส่วน Android รองรับการเล่นเสียงพื้นหลังและการควบคุมหน้าจอล็อก'}
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                  {/* Windows Download */}
+                  <a
+                    href={winExeUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="tactile-btn flex items-center justify-between gap-3 p-3 rounded-xl bg-white dark:bg-[#1a1a24] border border-zinc-200 dark:border-white/10 hover:border-rose-500/50 hover:bg-zinc-50 dark:hover:bg-[#20202d] transition-all group"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sky-500/10 text-sky-500">
+                        <Monitor size={20} />
+                      </div>
+                      <div className="min-w-0 text-left">
+                        <p className="text-xs font-semibold text-zinc-900 dark:text-white group-hover:text-rose-500 dark:group-hover:text-rose-300 transition-colors truncate">
+                          {lang === 'en' ? 'Windows (.exe)' : 'สำหรับ Windows (.exe)'}
+                        </p>
+                        <p className="text-[10.5px] text-zinc-400 dark:text-white/45 truncate">
+                          Setup Installer (.exe)
+                        </p>
+                      </div>
+                    </div>
+                    <Download size={15} className="shrink-0 text-zinc-400 group-hover:text-rose-500 transition-colors" />
+                  </a>
+
+                  {/* Android Download */}
+                  <a
+                    href={androidApkUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="tactile-btn flex items-center justify-between gap-3 p-3 rounded-xl bg-white dark:bg-[#1a1a24] border border-zinc-200 dark:border-white/10 hover:border-emerald-500/50 hover:bg-zinc-50 dark:hover:bg-[#20202d] transition-all group"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-500">
+                        <Smartphone size={20} />
+                      </div>
+                      <div className="min-w-0 text-left">
+                        <p className="text-xs font-semibold text-zinc-900 dark:text-white group-hover:text-emerald-500 dark:group-hover:text-emerald-300 transition-colors truncate">
+                          {lang === 'en' ? 'Android (.apk)' : 'สำหรับ Android (.apk)'}
+                        </p>
+                        <p className="text-[10.5px] text-zinc-400 dark:text-white/45 truncate">
+                          Standalone APK Package
+                        </p>
+                      </div>
+                    </div>
+                    <Download size={15} className="shrink-0 text-zinc-400 group-hover:text-emerald-500 transition-colors" />
+                  </a>
+                </div>
+              </div>
+            );
+          })()}
         </div>
 
         <div className="h-px bg-zinc-200/80 dark:bg-white/[0.06]" />

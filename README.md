@@ -36,21 +36,53 @@ Heaven Music is a modern, high-performance streaming web application and Progres
   - **Tauri**: `/desktop/tauri.conf.json`
 - Native Windows/browser scrollbars are hidden globally while preserving smooth mouse wheel, trackpad, and touch scrolling.
 
+## GitHub Releases & Downloading for Windows & Android
+
+The repository includes a ready-to-run GitHub Actions workflow (`.github/workflows/build-release.yml`) that automatically compiles and attaches standalone binaries whenever a tag or release is pushed:
+
+- 🪟 **Windows Installer (.exe) & Portable**:
+  - Download directly from your GitHub Releases: `https://github.com/<owner>/<repo>/releases/latest/download/Heaven-Music-Setup.exe`
+  - Packaged via Electron with frameless custom titlebars and hardware acceleration.
+- 🤖 **Android Standalone Package (.apk)**:
+  - Download directly from your GitHub Releases: `https://github.com/<owner>/<repo>/releases/latest/download/HeavenMusic.apk`
+  - Alternatively, tap **"Install"** directly in-app or open in Chrome on Android and tap **Add to Home screen** for instantaneous full-screen PWA playback.
+- ⚙️ **In-App Direct Download Links**:
+  - Open **Settings → App Updates & Downloads** in Heaven Music to download the latest Windows `.exe` or Android `.apk` in 1 click or update your custom GitHub repository link.
+
+## Firebase Firestore & Strict Security Rules
+
+Heaven Music uses Firebase Firestore with strict Attribute-Based Access Control (ABAC) and owner isolation:
+- **User Profiles (`/users/{userId}`)**: Strict owner isolation (`request.auth.uid == userId`). Validates string length boundaries, hex color patterns, allowed enum settings, and prevents UID spoofing.
+- **Playlists (`/users/{userId}/playlists/{playlistId}`)**: Isolated subcollection owned by the authenticated user. Bounded track counts (0..500) and payload sizes (150KB max).
+- **Rules File**: `firestore.rules` passes `@firebase/eslint-plugin-security-rules` with zero warnings.
+- **Intermediate Representation**: Kept in sync with `firebase-blueprint.json`.
+
+## Package Management & Fast Installs with Bun
+
+The project supports both **Bun** (via `bun.lock`) and **Node.js/npm**:
+```bash
+# Fast install with Bun
+bun install
+
+# Or with npm
+npm install
+```
+
 ## Getting Started
 
-1. Install dependencies:
+1. Copy environment example:
    ```bash
-   npm install
+   cp .env.example .env
    ```
 2. Run development server:
    ```bash
-   npm run dev
+   bun run dev   # or: npm run dev
    ```
 3. Build for production:
    ```bash
-   npm run build
+   bun run build # or: npm run build
    ```
 4. Start production server:
    ```bash
-   npm start
+   bun run start # or: npm start
    ```
